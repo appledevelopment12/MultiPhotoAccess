@@ -1,24 +1,208 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="13122.16" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23504" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="ivN-Dn-XG2">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="13104.12"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23506"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
         <!--View Controller-->
         <scene sceneID="tne-QT-ifu">
             <objects>
-                <viewController id="BYZ-38-t0r" customClass="ViewController" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="BYZ-38-t0r" customClass="ViewController" customModule="GalleryAccessCamera" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" xcode11CocoaTouchSystemColor="systemBackgroundColor" cocoaTouchSystemColor="whiteColor"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="82E-vF-kON">
+                                <rect key="frame" x="136.66666666666666" y="213" width="119.99999999999997" height="35"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="35" id="Lu9-b7-xaW"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Single acces"/>
+                                <connections>
+                                    <action selector="singleAccess:" destination="BYZ-38-t0r" eventType="touchUpInside" id="SF4-Wf-DtX"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="uV1-dE-vvv">
+                                <rect key="frame" x="125.66666666666669" y="324" width="142" height="35"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="35" id="zUF-TY-bQ3"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="multiple access"/>
+                                <connections>
+                                    <action selector="mutliAccess:" destination="BYZ-38-t0r" eventType="touchUpInside" id="n7W-FZ-hUd"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="OTU-Un-SSh">
+                                <rect key="frame" x="125.66666666666669" y="444" width="142" height="35"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="35" id="icH-Og-82G"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="multiple access"/>
+                                <connections>
+                                    <action selector="deviceGalleryAccess:" destination="BYZ-38-t0r" eventType="touchUpInside" id="eVq-kB-GUj"/>
+                                </connections>
+                            </button>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="OTU-Un-SSh" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="12Y-Ns-SBs"/>
+                            <constraint firstItem="82E-vF-kON" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="Qdv-6Z-f3e"/>
+                            <constraint firstItem="82E-vF-kON" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="110" id="Sa1-Xi-hsH"/>
+                            <constraint firstItem="uV1-dE-vvv" firstAttribute="centerX" secondItem="8bC-Xf-vdC" secondAttribute="centerX" id="UGL-W8-aXN"/>
+                            <constraint firstItem="OTU-Un-SSh" firstAttribute="top" secondItem="uV1-dE-vvv" secondAttribute="bottom" constant="85" id="rd1-Qd-lAg"/>
+                            <constraint firstItem="uV1-dE-vvv" firstAttribute="top" secondItem="82E-vF-kON" secondAttribute="bottom" constant="76" id="uxi-kG-aKm"/>
+                        </constraints>
                     </view>
+                    <navigationItem key="navigationItem" id="zMS-Ry-Yph"/>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="973.28244274809151" y="-2.1126760563380285"/>
+        </scene>
+        <!--Single AccessVC-->
+        <scene sceneID="czZ-c9-kW0">
+            <objects>
+                <viewController storyboardIdentifier="SingleAccessVC" id="P5R-9t-46p" customClass="SingleAccessVC" customModule="GalleryAccessCamera" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="qcS-RP-e3q">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dcV-T5-uYo">
+                                <rect key="frame" x="159" y="193" width="75" height="35"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="35" id="X0T-kQ-fZf"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Button"/>
+                                <connections>
+                                    <action selector="btn:" destination="P5R-9t-46p" eventType="touchUpInside" id="wz1-h3-WGX"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="6kb-e6-hZl"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="dcV-T5-uYo" firstAttribute="centerX" secondItem="qcS-RP-e3q" secondAttribute="centerX" id="7pY-IZ-AaX"/>
+                            <constraint firstItem="dcV-T5-uYo" firstAttribute="top" secondItem="6kb-e6-hZl" secondAttribute="top" constant="134" id="a3S-KE-5hY"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="DzF-TA-wqF" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1640.4580152671756" y="-2.1126760563380285"/>
+        </scene>
+        <!--Multi AccessVC-->
+        <scene sceneID="c7u-DE-hRd">
+            <objects>
+                <viewController storyboardIdentifier="MultiAccessVC" id="dQc-Ic-4LC" customClass="MultiAccessVC" customModule="GalleryAccessCamera" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="kK1-xv-swZ">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="WdZ-gW-Dzo">
+                                <rect key="frame" x="159" y="241" width="75" height="35"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="35" id="fMx-KZ-o5v"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Button"/>
+                                <connections>
+                                    <action selector="btn:" destination="dQc-Ic-4LC" eventType="touchUpInside" id="fiu-dN-L19"/>
+                                </connections>
+                            </button>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="NCB-BQ-5yV">
+                                <rect key="frame" x="25" y="301" width="343" height="507"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="akB-1c-l0k">
+                                    <size key="itemSize" width="128" height="128"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells/>
+                            </collectionView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="y0C-jg-umN"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="NCB-BQ-5yV" firstAttribute="top" secondItem="WdZ-gW-Dzo" secondAttribute="bottom" constant="25" id="7jM-be-TmX"/>
+                            <constraint firstItem="WdZ-gW-Dzo" firstAttribute="centerX" secondItem="kK1-xv-swZ" secondAttribute="centerX" id="BCo-vf-vff"/>
+                            <constraint firstItem="y0C-jg-umN" firstAttribute="bottom" secondItem="NCB-BQ-5yV" secondAttribute="bottom" constant="10" id="JsS-ap-FWJ"/>
+                            <constraint firstItem="y0C-jg-umN" firstAttribute="trailing" secondItem="NCB-BQ-5yV" secondAttribute="trailing" constant="25" id="Wj9-t5-IQ6"/>
+                            <constraint firstItem="NCB-BQ-5yV" firstAttribute="leading" secondItem="y0C-jg-umN" secondAttribute="leading" constant="25" id="lcs-7c-l3y"/>
+                            <constraint firstItem="WdZ-gW-Dzo" firstAttribute="top" secondItem="y0C-jg-umN" secondAttribute="top" constant="182" id="m1M-PB-ICt"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="collectionView" destination="NCB-BQ-5yV" id="iRx-1c-wL0"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="aVP-aj-6uD" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2375" y="-2"/>
+        </scene>
+        <!--Gallery show on device-->
+        <scene sceneID="Xga-E6-suH">
+            <objects>
+                <viewController storyboardIdentifier="Gallery_show_on_device" id="dA6-sj-YaH" customClass="Gallery_show_on_device" customModule="GalleryAccessCamera" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="PgO-9e-hQ2">
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RI5-4C-Gci">
+                                <rect key="frame" x="159" y="245" width="75" height="35"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="35" id="0Bh-Ff-3G6"/>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="35" id="jSo-0S-dck"/>
+                                </constraints>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Button"/>
+                                <connections>
+                                    <action selector="btn:" destination="dA6-sj-YaH" eventType="touchUpInside" id="NPw-jZ-wso"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="AWw-q0-n6L"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="RI5-4C-Gci" firstAttribute="centerX" secondItem="PgO-9e-hQ2" secondAttribute="centerX" id="I35-FT-6l8"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Me2-Gw-iSS" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="3144.2748091603053" y="-2.1126760563380285"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="L9s-RT-72q">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="ivN-Dn-XG2" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="usT-i8-cPT">
+                        <rect key="frame" x="0.0" y="59" width="393" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="GPj-P3-IJe"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="z2h-TZ-6dZ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="46.564885496183201" y="-2.1126760563380285"/>
         </scene>
     </scenes>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
 </document>
